@@ -2,6 +2,7 @@
 
 CC ?= gcc
 CFLAGS ?= -Wall -Wextra -O2
+LDFLAGS ?=
 TARGET = demo-app
 SRC = demo-app.c
 OBJ = $(SRC:.c=.o)
@@ -11,7 +12,7 @@ OBJ = $(SRC:.c=.o)
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
